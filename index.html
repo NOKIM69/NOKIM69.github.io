@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOKIM Corporation is a technology platform focused on innovative software, modern operating systems, digital applications, and advanced technology solutions. Explore the NOKIM ecosystem and its latest developments.">
+<title>NOKIM | Official Portal</title>
+<style>
+:root {
+--glass-bg: rgba(255, 255, 255, 0.05);
+--glass-border: rgba(255, 255, 255, 0.1);
+--accent-color: #ffffff;
+--primary-glow: rgba(255, 255, 255, 0.15);
+}
+
+body {
+margin: 0;
+padding: 0;
+background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+color: #fff;
+font-family: 'Segoe UI', Tahoma, sans-serif;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+overflow-x: hidden;
+}
+
+/* بخش برند اصلی در مرکز صفحه */
+.language-bar {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 20px;
+}
+
+.language-select {
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.language-select option {
+    background: #171717;
+    color: #fff;
+}
+
+.hero-section {
+text-align: center;
+padding: 80px 0 40px 0;
+width: 100%;
+}
+
+.brand-name {
+font-size: 9vw;
+font-weight: 800;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0.1) 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+animation: shine 5s infinite;
+margin: 0;
+filter: drop-shadow(0 0 30px rgba(255,255,255,0.1));
+}
+
+@keyframes shine {
+0% { background-position: -200% center; }
+100% { background-position: 200% center; }
+}
+
+.subtitle {
+font-weight: 300;
+letter-spacing: 0.4em;
+color: #666;
+font-size: 1rem;
+margin-top: 10px;
+text-transform: uppercase;
+}
+
+/* ظرف اصلی برای چیدن بخش‌ها */
+.main-container {
+width: 90%;
+max-width: 1200px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 25px;
+padding: 20px 0 100px 0;
+}
+
+/* استایل کلی کارت‌های شیشه‌ای */
+.glass-card {
+background: var(--glass-bg);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 30px;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+transform: translateY(-10px);
+border-color: rgba(255, 255, 255, 0.3);
+box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.glass-card h2 {
+margin-top: 0;
+font-weight: 500;
+font-size: 1.2rem;
+border-bottom: 1px solid var(--glass-border);
+padding-bottom: 15px;
+color: var(--accent-color);
+text-align: center;
+}
+
+/* استایل بخش اخبار */
+.news-item {
+font-size: 0.9rem;
+color: #bbb;
+margin-bottom: 18px;
+line-height: 1.6;
+padding-right: 10px;
+border-right: 2px solid var(--glass-border);
+}
+
+.news-date {
+font-size: 0.75rem;
+color: #555;
+display: block;
+margin-bottom: 4px;
+}
+
+/* استایل دکمه‌ها */
+.button-group {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+.btn {
+padding: 14px 20px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid var(--glass-border);
+color: white;
+text-decoration: none;
+text-align: center;
+border-radius: 12px;
+font-size: 0.95rem;
+transition: all 0.3s ease;
+}
+
+.btn:hover {
+background: #ffffff;
+color: #000;
+transform: scale(1.02);
+}
+
+/* دکمه ویژه برای ورود به برنامه‌ها */
+.btn-primary {
+background: rgba(255, 255, 255, 0.1);
+border: 1px solid rgba(255, 255, 255, 0.4);
+font-weight: 600;
+letter-spacing: 0.05em;
+box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn-primary:hover {
+background: #fff;
+box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+}
+
+footer {
+margin-top: auto;
+padding: 30px;
+color: #444;
+font-size: 0.85rem;
+text-align: center;
+width: 100%;
+}
+
+
+/* Language selector */
+.language-bar {
+    position: absolute;
+    top: 18px;
+    inset-inline-end: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+.language-bar label {
+    color: #888;
+}
+.language-bar select {
+    background: rgba(20, 20, 20, 0.92);
+    color: #fff;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font: inherit;
+    outline: none;
+    max-width: 150px;
+}
+.language-bar select:focus {
+    border-color: rgba(255,255,255,0.5);
+}
+
+/* ریسپانسیو برای موبایل */
+@media (max-width: 600px) {
+.brand-name { font-size: 15vw; }
+.main-container { grid-template-columns: 1fr; }
+.language-bar { width: 92%; }
+}
+</style>
+</head>
+<body>
+<div class="language-bar">
+    <label for="languageSelect" data-i18n="languageLabel">زبان:</label>
+    <select id="languageSelect" aria-label="Select language">
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="tr">Türkçe</option>
+        <option value="zh">中文</option>
+    </select>
+</div>
+
+<div class="hero-section">
+<h1 class="brand-name">NOKIM</h1>
+<div class="subtitle" data-i18n="subtitle">SYSTEMS &amp; ECOSYSTEM</div>
+</div>
+
+<div class="main-container">
+
+<!-- بخش دسترسی به برنامه‌ها (بسیار مهم) -->
+<div class="glass-card">
+<h2 data-i18n="productsTitle">دسترسی به محصولات</h2>
+<div class="button-group">
+<p style="font-size: 0.85rem; color: #888; text-align: center; margin-bottom: 10px;">
+<span data-i18n="productsDescription">برای مشاهده و مدیریت برنامه‌های NOKIM کلیک کنید</span>
+</p>
+<a href="Applications-menu.html" class="btn btn-primary">🚀 <span data-i18n="applicationsMenu">منوی برنامه‌ها</span></a>
+</div>
+</div>
+
+<!-- بخش اخبار -->
+<div class="glass-card">
+<h2 data-i18n="newsTitle">آخرین اخبار</h2>
+<div class="news-item">
+<span class="news-date">۲۰۲۶/۰۷/۱۶</span>
+<span data-i18n="newsOne"><span data-i18n="newsOne">طرح جدید اکوسیستم NOKIM آغاز شد.</span></span>
+</div>
+<div class="news-item">
+<span class="news-date">۲۰۲۶/۰۷/۱۰</span>
+<span data-i18n="newsTwo"><span data-i18n="newsTwo">به‌روزرسانی زیرساخت‌های امنیتی انجام شد.</span></span>
+</div>
+</div>
+
+<!-- بخش وضعیت سیستم -->
+<div class="glass-card">
+<h2 data-i18n="servicesTitle">وضعیت سرویس‌ها</h2>
+<div style="text-align: center; padding: 10px 0;">
+<div style="font-size: 0.9rem; color: #bbb;"><span data-i18n="networkStatus">وضعیت کلی شبکه:</span></div>
+<div style="color: #4caf50; font-weight: bold; font-size: 1.2rem; margin-top: 5px;">
+● Online
+</div>
+</div>
+<p style="font-size: 0.8rem; color: #555; text-align: center; margin-top: 15px;">
+<span data-i18n="platformVersion">نسخه پلتفرم:</span> v1.0.4-stable
+</p>
+</div>
+
+</div>
+
+<footer><span data-i18n="footer">© 2026 NOKIM Corporation. All rights reserved.</span></footer>
+
+
+<script>
+(function () {
+    const translations = {
+        fa: {
+            languageLabel: "زبان:",
+            subtitle: "SYSTEMS & ECOSYSTEM",
+            productsTitle: "دسترسی به محصولات",
+            productsDescription: "برای مشاهده و مدیریت برنامه‌های NOKIM کلیک کنید",
+            applicationsMenu: "منوی برنامه‌ها",
+            newsTitle: "آخرین اخبار",
+            newsOne: "طرح جدید اکوسیستم NOKIM آغاز شد.",
+            newsTwo: "به‌روزرسانی زیرساخت‌های امنیتی انجام شد.",
+            servicesTitle: "وضعیت سرویس‌ها",
+            networkStatus: "وضعیت کلی شبکه:",
+            platformVersion: "نسخه پلتفرم:",
+            footer: "© 2026 NOKIM Corporation. All rights reserved."
+        },
+        en: {
+            languageLabel: "Language:",
+            subtitle: "SYSTEMS & ECOSYSTEM",
+            productsTitle: "Our Products",
+            productsDescription: "Click to explore and manage NOKIM applications.",
+            applicationsMenu: "Applications Menu",
+            newsTitle: "Latest News",
+            newsOne: "The new NOKIM ecosystem project has started.",
+            newsTwo: "Security infrastructure has been updated.",
+            servicesTitle: "Service Status",
+            networkStatus: "Overall network status:",
+            platformVersion: "Platform version:",
+            footer: "© 2026 NOKIM Corporation. All rights reserved."
+        },
+        ru: {
+            languageLabel: "Язык:",
+            subtitle: "СИСТЕМЫ И ЭКОСИСТЕМА",
+            productsTitle: "Наши продукты",
+            productsDescription: "Нажмите, чтобы просмотреть приложения NOKIM и управлять ими.",
+            applicationsMenu: "Меню приложений",
+            newsTitle: "Последние новости",
+            newsOne: "Началась работа над новой экосистемой NOKIM.",
+            newsTwo: "Инфраструктура безопасности обновлена.",
+            servicesTitle: "Статус сервисов",
+            networkStatus: "Общий статус сети:",
+            platformVersion: "Версия платформы:",
+            footer: "© 2026 NOKIM Corporation. Все права защищены."
+        },
+        tr: {
+            languageLabel: "Dil:",
+            subtitle: "SİSTEMLER VE EKOSİSTEM",
+            productsTitle: "Ürünlerimiz",
+            productsDescription: "NOKIM uygulamalarını görüntülemek ve yönetmek için tıklayın.",
+            applicationsMenu: "Uygulamalar Menüsü",
+            newsTitle: "Son Haberler",
+            newsOne: "Yeni NOKIM ekosistemi projesi başladı.",
+            newsTwo: "Güvenlik altyapısı güncellendi.",
+            servicesTitle: "Hizmet Durumu",
+            networkStatus: "Genel ağ durumu:",
+            platformVersion: "Platform sürümü:",
+            footer: "© 2026 NOKIM Corporation. Tüm hakları saklıdır."
+        },
+        zh: {
+            languageLabel: "语言：",
+            subtitle: "系统与生态",
+            productsTitle: "我们的产品",
+            productsDescription: "点击查看和管理 NOKIM 应用程序。",
+            applicationsMenu: "应用程序菜单",
+            newsTitle: "最新消息",
+            newsOne: "NOKIM 新生态系统项目已经启动。",
+            newsTwo: "安全基础设施已更新。",
+            servicesTitle: "服务状态",
+            networkStatus: "网络总体状态：",
+            platformVersion: "平台版本：",
+            footer: "© 2026 NOKIM Corporation。保留所有权利。"
+        }
+    };
+
+    const languageSelect = document.getElementById("languageSelect");
+
+    function setLanguage(language) {
+        const selected = translations[language] ? language : "fa";
+        const dictionary = translations[selected];
+
+        document.documentElement.lang = selected;
+        document.documentElement.dir = selected === "fa" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach(function (element) {
+            const key = element.getAttribute("data-i18n");
+            if (dictionary[key] !== undefined) {
+                element.textContent = dictionary[key];
+            }
+        });
+
+        if (languageSelect) {
+            languageSelect.value = selected;
+        }
+
+        try {
+            localStorage.setItem("nokim-language", selected);
+        } catch (error) {
+            // Language switching still works when storage is unavailable.
+        }
+    }
+
+    languageSelect.addEventListener("change", function () {
+        setLanguage(this.value);
+    });
+
+    let savedLanguage = "fa";
+    try {
+        savedLanguage = localStorage.getItem("nokim-language") || "fa";
+    } catch (error) {}
+
+    setLanguage(savedLanguage);
+})();
+</script>
+
+
+<script>
+(function () {
+    const translations = {
+        fa: {
+            title: "NOKIM | Official Portal",
+            description: "NOKIM Corporation is a technology platform focused on innovative software, modern operating systems, digital applications, and advanced technology solutions. Explore the NOKIM ecosystem and its latest developments.",
+            subtitle: "SYSTEMS & ECOSYSTEM",
+            productsTitle: "دسترسی به محصولات",
+            productsText: "برای مشاهده و مدیریت برنامه‌های NOKIM کلیک کنید",
+            appsButton: "🚀 منوی برنامه‌ها",
+            newsTitle: "آخرین اخبار",
+            newsOne: "طرح جدید اکوسیستم NOKIM آغاز شد.",
+            newsTwo: "به‌روزرسانی زیرساخت‌های امنیتی انجام شد.",
+            statusTitle: "وضعیت سرویس‌ها",
+            networkStatus: "وضعیت کلی شبکه:",
+            platformVersion: "نسخه پلتفرم:"
+        },
+        en: {
+            title: "NOKIM | Official Portal",
+            description: "NOKIM Corporation is a technology platform focused on innovative software, modern operating systems, digital applications, and advanced technology solutions. Explore the NOKIM ecosystem and its latest developments.",
+            subtitle: "SYSTEMS & ECOSYSTEM",
+            productsTitle: "Explore Products",
+            productsText: "Click below to explore and manage NOKIM applications.",
+            appsButton: "🚀 Applications Menu",
+            newsTitle: "Latest News",
+            newsOne: "The new NOKIM ecosystem project has started.",
+            newsTwo: "Security infrastructure updates have been completed.",
+            statusTitle: "Service Status",
+            networkStatus: "Overall network status:",
+            platformVersion: "Platform version:"
+        },
+        ru: {
+            title: "NOKIM | Официальный портал",
+            description: "NOKIM Corporation — технологическая платформа, ориентированная на инновационное программное обеспечение, современные операционные системы, цифровые приложения и передовые технологические решения. Откройте для себя экосистему NOKIM и последние новости.",
+            subtitle: "СИСТЕМЫ И ЭКОСИСТЕМА",
+            productsTitle: "Наши продукты",
+            productsText: "Нажмите ниже, чтобы просмотреть приложения NOKIM и управлять ими.",
+            appsButton: "🚀 Меню приложений",
+            newsTitle: "Последние новости",
+            newsOne: "Началась работа над новой экосистемой NOKIM.",
+            newsTwo: "Обновление инфраструктуры безопасности завершено.",
+            statusTitle: "Состояние сервисов",
+            networkStatus: "Общее состояние сети:",
+            platformVersion: "Версия платформы:"
+        },
+        tr: {
+            title: "NOKIM | Resmî Portal",
+            description: "NOKIM Corporation; yenilikçi yazılımlar, modern işletim sistemleri, dijital uygulamalar ve gelişmiş teknoloji çözümlerine odaklanan bir teknoloji platformudur. NOKIM ekosistemini ve en son gelişmeleri keşfedin.",
+            subtitle: "SİSTEMLER VE EKOSİSTEM",
+            productsTitle: "Ürünleri Keşfedin",
+            productsText: "NOKIM uygulamalarını görüntülemek ve yönetmek için aşağıya tıklayın.",
+            appsButton: "🚀 Uygulama Menüsü",
+            newsTitle: "Son Haberler",
+            newsOne: "Yeni NOKIM ekosistemi projesi başladı.",
+            newsTwo: "Güvenlik altyapısı güncellemeleri tamamlandı.",
+            statusTitle: "Hizmet Durumu",
+            networkStatus: "Genel ağ durumu:",
+            platformVersion: "Platform sürümü:"
+        },
+        zh: {
+            title: "NOKIM | 官方门户",
+            description: "NOKIM Corporation 是一个专注于创新软件、现代操作系统、数字应用和先进技术解决方案的科技平台。探索 NOKIM 生态系统及其最新动态。",
+            subtitle: "系统与生态",
+            productsTitle: "探索产品",
+            productsText: "点击下方以查看和管理 NOKIM 应用程序。",
+            appsButton: "🚀 应用程序菜单",
+            newsTitle: "最新消息",
+            newsOne: "NOKIM 新生态系统项目已经启动。",
+            newsTwo: "安全基础设施更新已完成。",
+            statusTitle: "服务状态",
+            networkStatus: "网络总体状态：",
+            platformVersion: "平台版本："
+        }
+    };
+
+    const selector = document.getElementById("languageSelect");
+    const descriptionTag = document.querySelector('meta[name="description"]');
+
+    function setLanguage(language) {
+        const lang = translations[language] ? language : "fa";
+        const content = translations[lang];
+
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+        document.title = content.title;
+
+        if (descriptionTag) {
+            descriptionTag.setAttribute("content", content.description);
+        }
+
+        document.querySelectorAll("[data-i18n]").forEach(function (element) {
+            const key = element.getAttribute("data-i18n");
+            if (content[key] !== undefined) {
+                element.textContent = content[key];
+            }
+        });
+
+        if (selector) {
+            selector.value = lang;
+        }
+
+        try {
+            localStorage.setItem("nokim-language", lang);
+        } catch (error) {
+            // Language selection still works if browser storage is unavailable.
+        }
+    }
+
+    if (selector) {
+        selector.addEventListener("change", function () {
+            setLanguage(this.value);
+        });
+    }
+
+    let savedLanguage = "fa";
+    try {
+        savedLanguage = localStorage.getItem("nokim-language") || "fa";
+    } catch (error) {
+        savedLanguage = "fa";
+    }
+
+    setLanguage(savedLanguage);
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://mggxigimgktdevtwulis.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_gFL7vA9AU6dSNY9w8uCUDg_vQdyj0g8';
+
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function logVisit() {
+    const { error } = await client.from('visits').insert({
+      page: location.pathname,
+      referrer: document.referrer || 'Direct',
+      user_agent: navigator.userAgent
+    });
+
+    if (error) console.error('خطا در ثبت بازدید:', error.message);
+  }
+
+  logVisit();
+</script>
+
+</body>
+</html>
