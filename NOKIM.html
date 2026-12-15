@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nokim Explorer</title>
+
+  <link rel="icon" href="NOKIM2026.ico" type="image/x-icon">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-width: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #202124;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 14px;
+    }
+
+    .header a {
+      color: #202124;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 12px 8px;
+    }
+
+    .header a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 70px;
+    }
+
+    .logo-text {
+      max-width: 100%;
+      margin-bottom: 28px;
+      color: #3c4043;
+      font-size: clamp(34px, 9vw, 72px);
+      font-weight: bold;
+      letter-spacing: -1.5px;
+      text-align: center;
+      overflow-wrap: anywhere;
+      user-select: none;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 584px;
+    }
+
+    .search-container {
+      width: 100%;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid #dadce0;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .search-container:hover,
+    .search-container:focus-within {
+      box-shadow: 0 2px 8px rgba(60, 64, 67, 0.25);
+    }
+
+    .search-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+      color: #9aa0a6;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #202124;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    .search-input::placeholder {
+      color: #70757a;
+    }
+
+    .search-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .search-buttons button {
+      min-height: 40px;
+      padding: 0 18px;
+      border: 1px solid #f8f9fa;
+      border-radius: 6px;
+      background: #f8f9fa;
+      color: #3c4043;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .search-buttons button:hover {
+      border-color: #dadce0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .language-bar {
+      max-width: 100%;
+      margin-top: 28px;
+      padding: 0 8px;
+      color: #474747;
+      font-size: 13px;
+      line-height: 28px;
+      text-align: center;
+    }
+
+    .language-bar a {
+      display: inline-block;
+      margin: 0 4px;
+      color: #1a0dab;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .language-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #f3f5f6;
+      color: #202124;
+      font-size: 14px;
+    }
+
+    .footer-left,
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer a {
+      display: inline-block;
+      padding: 10px;
+      color: #202124;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* تنظیمات گوشی */
+    @media (max-width: 480px) {
+      .header {
+        padding: 6px 10px;
+      }
+
+      .main-content {
+        padding: 20px 16px 40px;
+      }
+
+      .logo-text {
+        font-size: clamp(32px, 9vw, 44px);
+        letter-spacing: -1px;
+        margin-bottom: 26px;
+      }
+
+      .search-container {
+        height: 46px;
+        padding: 0 12px;
+      }
+
+      .search-buttons {
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .search-buttons button {
+        padding: 0 12px;
+        font-size: 13px;
+      }
+
+      .language-bar {
+        margin-top: 22px;
+        font-size: 12px;
+      }
+
+      .footer {
+        justify-content: center;
+        padding: 8px;
+        font-size: 13px;
+      }
+
+      .footer-left,
+      .footer-right {
+        justify-content: center;
+      }
+
+      .footer a {
+        padding: 8px;
+      }
+    }
+
+    /* گوشی‌های بسیار کوچک */
+    @media (max-width: 350px) {
+      .main-content {
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+      .logo-text {
+        font-size: 30px;
+      }
+
+      .search-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-buttons button {
+        width: 100%;
+      }
+    }
+
+    /* Seasonal NOKIM Christmas theme */
+    .logo-text {
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .christmas-logo {
+      display: block;
+      max-width: 100%;
+      width: min(100%, 1000px);
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .christmas-logo[hidden] {
+      display: none !important;
+    }
+
+    /* Festive gift-wrap colors: red, evergreen and gold */
+    body.christmas-season {
+      background: #fffdf7;
+    }
+
+    body.christmas-season .search-container {
+      border: 2px solid #b32638;
+      box-shadow: 0 2px 9px rgba(23, 107, 67, 0.12);
+    }
+
+    body.christmas-season .search-container:focus-within {
+      border-color: #176b43;
+      box-shadow: 0 2px 10px rgba(179, 38, 56, 0.18);
+    }
+
+    body.christmas-season .search-buttons button {
+      border: 1px solid #176b43;
+      background: #176b43;
+      color: #fff;
+    }
+
+    body.christmas-season .search-buttons button + button {
+      border-color: #b32638;
+      background: #b32638;
+      color: #fff;
+    }
+
+    body.christmas-season .language-bar a {
+      color: #176b43;
+    }
+
+    body.christmas-season .footer {
+      background: #f4f7ed;
+      border-top: 3px solid #b32638;
+    }
+
+    body.christmas-season .footer a,
+    body.christmas-season .header a {
+      color: #176b43;
+    }
+
+    @media (max-width: 480px) {
+      .logo-text { margin-bottom: 22px; }
+      .christmas-logo { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .christmas-logo { scroll-behavior: auto; }
+    }
+
+
+    .nowruz-logo {
+      display: block;
+      max-width: 100%;
+      width: min(100%, 1000px);
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .nowruz-logo[hidden] { display: none !important; }
+
+    .yalda-logo {
+      display: block;
+      max-width: 100%;
+      width: min(100%, 1000px);
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .yalda-logo[hidden] { display: none !important; }
+
+    body.yalda-season { background: #fffaf4; }
+    body.yalda-season .search-container {
+      border: 2px solid #9b1c31;
+      box-shadow: 0 2px 12px rgba(20, 40, 92, .15);
+    }
+    body.yalda-season .search-container:focus-within {
+      border-color: #d7a63b;
+      box-shadow: 0 2px 10px rgba(155, 28, 49, .18);
+    }
+    body.yalda-season .search-buttons button {
+      border: 1px solid #9b1c31;
+      background: #9b1c31;
+      color: #fff;
+    }
+    body.yalda-season .search-buttons button + button {
+      border-color: #14285c;
+      background: #14285c;
+      color: #fff;
+    }
+    body.yalda-season .language-bar a,
+    body.yalda-season .footer a,
+    body.yalda-season .header a { color: #8d1b32; }
+    body.yalda-season .footer {
+      background: #f5eef0;
+      border-top: 3px solid #9b1c31;
+    }
+    @media (max-width: 480px) { .yalda-logo { width: 100%; } }
+
+
+    /* Nowruz palette: sabzeh green, spring pink, and gold */
+    body.nowruz-season { background: #fffdf4; }
+    body.nowruz-season .search-container {
+      border: 2px solid #16852b;
+      box-shadow: 0 2px 10px rgba(22, 133, 43, .13);
+    }
+    body.nowruz-season .search-container:focus-within {
+      border-color: #e83e78;
+      box-shadow: 0 2px 10px rgba(232, 62, 120, .18);
+    }
+    body.nowruz-season .search-buttons button {
+      border: 1px solid #16852b;
+      background: #16852b;
+      color: #fff;
+    }
+    body.nowruz-season .search-buttons button + button {
+      border-color: #e83e78;
+      background: #e83e78;
+      color: #fff;
+    }
+    body.nowruz-season .language-bar a,
+    body.nowruz-season .footer a,
+    body.nowruz-season .header a { color: #16852b; }
+    body.nowruz-season .footer {
+      background: #f1f8e9;
+      border-top: 3px solid #16852b;
+    }
+    @media (max-width: 480px) { .nowruz-logo { width: 100%; } }
+
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="https://nokim69.github.io/about.html" data-i18n="about">
+      درباره
+    </a>
+  </header>
+
+  <main class="main-content">
+
+    <div class="logo-text" id="logoText" aria-label="Nokim Explorer">
+      <span class="normal-logo">Nokim Explorer</span>
+      <img
+        class="christmas-logo"
+        id="christmasLogo"
+        src="Image-years/NOKIM-Christmas.png"
+        alt="Nokim Explorer Christmas Edition"
+        hidden
+      >
+      <img
+        class="nowruz-logo"
+        id="nowruzLogo"
+        src="Image-years/NOKIM-Nowruz.png"
+        alt="Nokim Explorer Nowruz Edition"
+        hidden
+      >
+      <img
+        class="yalda-logo"
+        id="yaldaLogo"
+        src="Image-years/NOKIM-Yalda.png"
+        alt="Nokim Explorer Yalda Night Edition"
+        hidden
+      >
+    </div>
+
+    <div class="search-box">
+      <form id="searchForm" action="results.html" method="GET">
+
+        <div class="search-container">
+          <div class="search-icon" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5
+                6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59
+                4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z
+                M9.5 14A4.5 4.5 0 1 1 9.5 5a4.5 4.5 0 0 1 0 9z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          <input
+            class="search-input"
+            id="searchInput"
+            type="search"
+            name="q"
+            placeholder="جستجو کنید ..."
+            aria-label="عبارت جستجو"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <div class="search-buttons">
+          <button type="submit" data-i18n="searchBtn">
+            جستجوی Nokim
+          </button>
+
+          <button
+            type="submit"
+            name="btnI"
+            value="1"
+            data-i18n="luckyBtn"
+          >
+             I like flowers.
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="language-bar">
+      <span id="langLabel">
+        Nokim Explorer به این زبان ارائه می‌شود:
+      </span>
+
+      <a href="#" data-lang="en">English</a>
+      <a href="#" data-lang="ru">Русский</a>
+      <a href="#" data-lang="tr">Türkçe</a>
+      <a href="#" data-lang="zh">中文</a>
+      <a href="#" data-lang="fa">فارسی</a>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="https://nokim69.github.io/about.html" data-i18n="about">
+        درباره
+      </a>
+    </div>
+
+    <div class="footer-right">
+      <a href="https://nokim69.github.io/about.html" data-i18n="privacy">
+        حریم خصوصی
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      fa: {
+        title: "Nokim Explorer",
+        placeholder: "جستجو کنید ...",
+        searchBtn: "جستجوی Nokim",
+        luckyBtn: "من گل ها را دوست دارم",
+        langLabel: "Nokim Explorer به این زبان ارائه می‌شود:",
+        about: "درباره",
+        privacy: "حریم خصوصی"
+      },
+
+      en: {
+        title: "Nokim Explorer",
+        placeholder: "Search...",
+        searchBtn: "Nokim Search",
+        luckyBtn: "I like flowers.",
+        langLabel: "Nokim Explorer is offered in:",
+        about: "About",
+        privacy: "Privacy"
+      },
+
+      ru: {
+        title: "Nokim Explorer",
+        placeholder: "Поиск...",
+        searchBtn: "Поиск Nokim",
+        luckyBtn: "I like flowers.",
+        langLabel: "Nokim Explorer доступен на следующих языках:",
+        about: "О нас",
+        privacy: "Конфиденциальность"
+      },
+
+      tr: {
+        title: "Nokim Explorer",
+        placeholder: "Arama yapın...",
+        searchBtn: "Nokim'de Ara",
+        luckyBtn: "I like flowers.",
+        langLabel: "Nokim Explorer şu dillerde sunulmaktadır:",
+        about: "Hakkında",
+        privacy: "Gizlilik"
+      },
+
+      zh: {
+        title: "Nokim Explorer",
+        placeholder: "搜索...",
+        searchBtn: "搜索 Nokim",
+        luckyBtn: "I like flowers.",
+        langLabel: "Nokim Explorer 提供以下语言：",
+        about: "关于",
+        privacy: "隐私"
+      }
+    };
+
+    function detectLanguage() {
+      const browserLang = (
+        navigator.language ||
+        navigator.userLanguage ||
+        "fa"
+      ).toLowerCase();
+
+      if (browserLang.startsWith("ru")) return "ru";
+      if (browserLang.startsWith("tr")) return "tr";
+      if (browserLang.startsWith("zh")) return "zh";
+      if (browserLang.startsWith("en")) return "en";
+
+      return "fa";
+    }
+
+    function applyLanguage(lang) {
+      const t = translations[lang];
+
+      if (!t) return;
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.title = t.title;
+
+      document.getElementById("logoText").setAttribute("aria-label", t.title);
+      document.getElementById("searchInput").placeholder = t.placeholder;
+      document.getElementById("langLabel").textContent = t.langLabel;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+
+        if (t[key]) {
+          element.textContent = t[key];
+        }
+      });
+
+      localStorage.setItem("nokimLang", lang);
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        applyLanguage(link.dataset.lang);
+      });
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", event => {
+      const input = document.getElementById("searchInput");
+
+      if (!input.value.trim()) {
+        event.preventDefault();
+        input.focus();
+      }
+    });
+
+
+    // Seasonal logos use the visitor's local device date.
+// Christmas: December 8 through January 2.
+// Nowruz: Farvardin 1 through Farvardin 13 (Persian calendar).
+    function updateSeasonalLogo() {
+      const now = new Date();
+      const month = now.getMonth();
+      const day = now.getDate();
+
+      // Christmas: December 8 through January 2.
+      const isChristmasSeason =
+        (month === 11 && day >= 8) ||
+        (month === 0 && day <= 2);
+
+      // Use the visitor's local date in the Persian calendar.
+      let persianMonth = 0;
+      let persianDay = 0;
+      try {
+        const parts = new Intl.DateTimeFormat(
+          "en-u-ca-persian-nu-latn",
+          { month: "numeric", day: "numeric" }
+        ).formatToParts(now);
+        persianMonth = Number(parts.find(p => p.type === "month")?.value);
+        persianDay = Number(parts.find(p => p.type === "day")?.value);
+      } catch (error) {
+        // Approximate fallback for older browsers.
+        persianMonth = (month === 2 || month === 3) ? 1 : 0;
+        persianDay = month === 2 ? day - 20 : day + 11;
+      }
+
+      // Nowruz: Farvardin 1–13. Yalda: 30 Azar.
+      const isNowruzSeason = persianMonth === 1 && persianDay >= 1 && persianDay <= 13;
+      const isYaldaSeason = persianMonth === 9 && persianDay === 30;
+
+      // Yalda takes priority over the broad Christmas season window.
+      const showYalda = isYaldaSeason;
+      const showChristmas = !showYalda && isChristmasSeason;
+      const showNowruz = !showYalda && !showChristmas && isNowruzSeason;
+
+      document.getElementById("christmasLogo").hidden = !showChristmas;
+      document.getElementById("nowruzLogo").hidden = !showNowruz;
+      document.getElementById("yaldaLogo").hidden = !showYalda;
+      document.querySelector(".normal-logo").hidden =
+        showChristmas || showNowruz || showYalda;
+
+      document.body.classList.toggle("christmas-season", showChristmas);
+      document.body.classList.toggle("nowruz-season", showNowruz);
+      document.body.classList.toggle("yalda-season", showYalda);
+    }
+
+    updateSeasonalLogo();
+    // Recheck every minute in case the page remains open across midnight.
+    setInterval(updateSeasonalLogo, 60 * 1000);
+
+    const savedLanguage = localStorage.getItem("nokimLang");
+    const initialLanguage =
+      savedLanguage && translations[savedLanguage]
+        ? savedLanguage
+        : detectLanguage();
+
+    applyLanguage(initialLanguage);
+  </script>
+
+</body>
+</html>
+```
